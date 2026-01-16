@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权限验证工具</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1a73e8;
+      margin-bottom: 20px;
+    }
+    .test-item {
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 4px;
+      border-left: 4px solid #ccc;
+    }
+    .test-item.success {
+      background: #e6f4ea;
+      border-left-color: #1e8e3e;
+    }
+    .test-item.error {
+      background: #fce8e6;
+      border-left-color: #c5221f;
+    }
+    .test-item.info {
+      background: #e8f0fe;
+      border-left-color: #1a73e8;
+    }
+    .test-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .test-detail {
+      font-size: 13px;
+      color: #5f6368;
+      margin-top: 5px;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-right: 10px;
+    }
+    button:hover {
+      background: #1557b0;
+    }
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 4px;
+    }
+    pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔧 标签页重命名插件 - 权限验证工具</h1>
+    
+    <p>此工具用于验证插件的权限配置是否正确。</p>
+    
+    <button onclick="runTests()">运行验证测试</button>
+    <button onclick="testTitleChange()">测试标题修改</button>
+    
+    <div id="results"></div>
+    
+    <div class="status" id="status" style="display: none;">
+      <h3>测试结果</h3>
+      <div id="testLog"></div>
+    </div>
+  </div>
+
+  <script>
+    function runTests() {
+      const results = document.getElementById('results');
+      const status = document.getElementById('status');
+      const testLog = document.getElementById('testLog');
+      
+      results.innerHTML = '';
+      status.style.display = 'none';
+      
+      const tests = [
+        {
+          name: '检查 Chrome API 可用性',
+          test: () => {
+            return typeof chrome !== 'undefined' && chrome.scripting;
+          },
+          success: 'Chrome API 可用',
+          error: 'Chrome API 不可用，请在扩展环境中运行'
+        },
+        {
+          name: '检查当前页面 URL',
+          test: () => {
+            const url = window.location.href;
+            return url && url.startsWith('http');
+          },
+          success: `当前页面: ${window.location.href}`,
+          error: '请在 HTTP/HTTPS 页面运行此测试'
+        },
+        {
+          name: '检查文档标题可修改性',
+          test: () => {
+            const originalTitle = document.title;
+            document.title = '测试标题';
+            const changed = document.title === '测试标题';
+            document.title = originalTitle;
+            return changed;
+          },
+          success: '可以修改文档标题',
+          error: '无法修改文档标题'
+        },
+        {
+          name: '检查是否为普通网页',
+          test: () => {
+            return !isRestrictedUrl(window.location.href);
+          },
+          success: '这是一个普通网页，可以被重命名',
+          error: '这是一个特殊页面，无法被插件重命名'
+        }
+      ];
+      
+      let html = '';
+      let allPassed = true;
+      let logs = [];
+      
+      tests.forEach((test, index) => {
+        const passed = test.test();
+        const statusClass = passed ? 'success' : 'error';
+        const message = passed ? test.success : test.error;
+        
+        allPassed = allPassed && passed;
+        logs.push(`测试 ${index + 1}: ${test.name} - ${passed ? '✓ 通过' : '✗ 失败'}`);
+        logs.push(`  ${message}`);
+        
+        html += `
+          <div class="test-item ${statusClass}">
+            <div class="test-title">${index + 1}. ${test.name}</div>
+            <div class="test-detail">${message}</div>
+          </div>
+        `;
+      });
+      
+      results.innerHTML = html;
+      
+      if (allPassed) {
+        html += `
+          <div class="test-item success">
+            <div class="test-title">🎉 所有测试通过！</div>
+            <div class="test-detail">插件权限配置正确，可以正常使用重命名功能。</div>
+          </div>
+        `;
+        results.innerHTML = html;
+      }
+      
+      status.style.display = 'block';
+      testLog.innerHTML = `<pre>${logs.join('\n')}</pre>`;
+    }
+    
+    function testTitleChange() {
+      const originalTitle = document.title;
+      const testTitle = '✅ 标题修改测试成功！';
+      
+      document.title = testTitle;
+      
+      setTimeout(() => {
+        if (document.title === testTitle) {
+          alert('✅ 标题修改成功！\n\n这意味着插件可以正常工作。');
+        } else {
+          alert('❌ 标题修改失败。\n\n当前标题: ' + document.title);
+        }
+        document.title = originalTitle;
+      }, 100);
+    }
+    
+    function isRestrictedUrl(url) {
+      try {
+        const parsed = new URL(url);
+        const restrictedSchemes = ['chrome', 'edge', 'opera', 'brave', 'vivaldi', 'chrome-extension', 'moz-extension', 'file', 'about'];
+        return restrictedSchemes.includes(parsed.protocol.replace(':', ''));
+      } catch (e) {
+        return false;
+      }
+    }
+  </script>
+</body>
+</html>

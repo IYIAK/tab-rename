@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标签页重命名</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2>标签页重命名</h2>
+    
+    <div class="current-tab-section">
+      <h3>当前标签页</h3>
+      <div class="field-group">
+        <label>URL:</label>
+        <input type="text" id="current-url" readonly>
+      </div>
+      <div class="field-group">
+        <label>当前标题:</label>
+        <input type="text" id="current-title" readonly>
+      </div>
+      <div class="field-group">
+        <label>新标题:</label>
+        <input type="text" id="new-title" placeholder="输入新标题...">
+      </div>
+      <div class="field-group">
+        <label>匹配模式:</label>
+        <select id="match-mode">
+          <option value="exact">精确匹配此 URL</option>
+          <option value="wildcard">通配符匹配</option>
+          <option value="regex">正则表达式</option>
+        </select>
+      </div>
+      <div class="field-group" id="pattern-field" style="display: none;">
+        <label>匹配规则:</label>
+        <input type="text" id="match-pattern" placeholder="例如: *://*.github.com/*">
+      </div>
+      <button id="save-btn" class="primary-btn">保存重命名</button>
+      <button id="apply-btn" class="secondary-btn">立即应用</button>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-header">
+        <h3>已保存的规则</h3>
+        <button id="clear-all-btn" class="danger-btn">清空所有</button>
+      </div>
+      <div id="rules-list">
+        <p class="no-rules">暂无重命名规则</p>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

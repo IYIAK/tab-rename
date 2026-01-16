@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图标预览</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .preview-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+    .preview-item {
+      text-align: center;
+      padding: 20px;
+      border: 2px solid #e8eaed;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .preview-item:hover {
+      border-color: #1a73e8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .preview-item svg {
+      margin: 20px auto;
+      display: block;
+    }
+    .preview-item img {
+      margin: 20px auto;
+      display: block;
+    }
+    .preview-item h3 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .preview-item p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .download-btn {
+      display: inline-block;
+      background: #1a73e8;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 13px;
+      margin: 5px;
+      transition: all 0.2s;
+    }
+    .download-btn:hover {
+      background: #1557b0;
+      transform: translateY(-1px);
+    }
+    .info-box {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 20px;
+      border-radius: 4px;
+      margin: 30px 0;
+    }
+    .info-box h3 {
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+    .info-box ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+    .info-box li {
+      margin: 8px 0;
+      color: #5f6368;
+    }
+    .section-title {
+      color: #1a73e8;
+      font-size: 20px;
+      margin: 30px 0 15px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8eaed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 标签页重命名插件 - 图标预览</h1>
+    <p class="subtitle">新图标设计：标签页 + 编辑框 + 铅笔</p>
+
+    <div class="info-box">
+      <h3>📌 重要提示</h3>
+      <ul>
+        <li>当前显示的是 SVG 格式图标（可以直接查看）</li>
+        <li>Chrome 插件推荐使用 PNG 格式以获得最佳兼容性</li>
+        <li>请使用下方的"生成 PNG 图标"工具下载 PNG 格式</li>
+        <li>下载后将 PNG 文件保存到 <code>icons/</code> 目录</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">SVG 图标预览（当前版本）</h2>
+    <div class="preview-section">
+      <div class="preview-item">
+        <img src="icons/icon16.svg" width="16" height="16" style="image-rendering: pixelated; border: 1px solid #ddd;">
+        <h3>icon16.svg</h3>
+        <p>16 × 16 像素</p>
+        <a href="icons/icon16.svg" download="icon16.svg" class="download-btn">下载 SVG</a>
+      </div>
+      
+      <div class="preview-item">
+        <img src="icons/icon32.svg" width="32" height="32" style="image-rendering: pixelated; border: 1px solid #ddd;">
+        <h3>icon32.svg</h3>
+        <p>32 × 32 像素</p>
+        <a href="icons/icon32.svg" download="icon32.svg" class="download-btn">下载 SVG</a>
+      </div>
+      
+      <div class="preview-item">
+        <img src="icons/icon48.svg" width="48" height="48" style="image-rendering: pixelated; border: 1px solid #ddd;">
+        <h3>icon48.svg</h3>
+        <p>48 × 48 像素</p>
+        <a href="icons/icon48.svg" download="icon48.svg" class="download-btn">下载 SVG</a>
+      </div>
+      
+      <div class="preview-item">
+        <img src="icons/icon128.svg" width="128" height="128" style="image-rendering: pixelated; border: 1px solid #ddd;">
+        <h3>icon128.svg</h3>
+        <p>128 × 128 像素</p>
+        <a href="icons/icon128.svg" download="icon128.svg" class="download-btn">下载 SVG</a>
+      </div>
+    </div>
+
+    <div class="info-box" style="background: #fff3cd; border-left-color: #ffc107;">
+      <h3>⚠️ 推荐使用 PNG 格式</h3>
+      <p>为了确保 Chrome 插件图标正常显示，建议使用 PNG 格式。</p>
+      <p style="margin-top: 15px;"><strong>获取 PNG 图标：</strong></p>
+      <ol style="margin-top: 10px; padding-left: 20px;">
+        <li>在浏览器中打开 <a href="generate-icons.html" target="_blank">generate-icons.html</a></li>
+        <li>点击"生成图标"按钮预览效果</li>
+        <li>右键点击图标，选择"图片另存为"</li>
+        <li>保存到 <code>icons/</code> 目录，命名为 <code>iconXX.png</code></li>
+      </ol>
+    </div>
+
+    <h2 class="section-title">🎯 下一步</h2>
+    <div class="info-box" style="background: #e6f4ea; border-left-color: #1e8e3e;">
+      <h3>✅ 完成图标设置</h3>
+      <ol style="margin-top: 10px; padding-left: 20px;">
+        <li>使用 <a href="generate-icons.html" target="_blank">generate-icons.html</a> 生成并下载 PNG 图标</li>
+        <li>将 PNG 文件保存到 <code>icons/</code> 目录</li>
+        <li>更新 <code>manifest.json</code> 中的图标引用（将 .svg 改为 .png）</li>
+        <li>在 <code>chrome://extensions/</code> 重新加载插件</li>
+        <li>图标应该正常显示了！</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

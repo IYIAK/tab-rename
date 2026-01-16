@@ -1,0 +1,20 @@
+# 图标生成工具
+generate-icons.js
+generate-icons.html
+
+# 临时文件
+*.log
+*.tmp
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# Node modules (如果将来添加构建工具)
+node_modules/

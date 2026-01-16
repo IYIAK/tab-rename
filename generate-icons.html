@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成图标</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .icon-preview {
+      display: flex;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .icon-item {
+      text-align: center;
+    }
+    .icon-item canvas {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .icon-item canvas:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .icon-item p {
+      margin-top: 12px;
+      color: #666;
+      font-weight: 500;
+    }
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #1557b0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(26, 115, 232, 0.3);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .note {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+    .note strong {
+      color: #1a73e8;
+    }
+    .download-info {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+      display: none;
+    }
+    .download-info.show {
+      display: block;
+    }
+    .download-info ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 标签页重命名插件 - 图标生成器</h1>
+    <p class="subtitle">简洁设计：Chrome 标签页形状 + 输入框 + I形光标</p>
+    
+    <div class="note">
+      <strong>使用说明：</strong>
+      <ol style="margin-top: 10px; margin-left: 20px;">
+        <li>点击"生成图标"按钮</li>
+        <li>预览生成的图标</li>
+        <li>右键点击图标，选择"图片另存为"</li>
+        <li>保存到 <code>icons/</code> 目录，命名为 <code>iconXX.png</code></li>
+        <li>或者点击"下载所有图标"一键下载</li>
+      </ol>
+    </div>
+    
+    <div class="button-group">
+      <button onclick="generateIcons()">🎨 生成图标</button>
+      <button onclick="downloadAllIcons()">⬇️ 下载所有图标</button>
+    </div>
+    
+    <div class="download-info" id="downloadInfo">
+      <strong>下载进度：</strong>
+      <ul id="downloadList"></ul>
+    </div>
+    
+    <div class="icon-preview" id="iconPreview">
+      <p style="color: #999; font-style: italic;">点击"生成图标"按钮开始</p>
+    </div>
+  </div>
+
+  <script>
+    function generateIcons() {
+      const sizes = [16, 32, 48, 128];
+      const container = document.getElementById('iconPreview');
+      container.innerHTML = '';
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        drawIcon(ctx, size);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'icon-item';
+        wrapper.innerHTML = `
+          <canvas width="${size}" height="${size}"></canvas>
+          <p>icon${size}.png (${size}×${size})</p>
+        `;
+
+        const wrapperCanvas = wrapper.querySelector('canvas');
+        const wrapperCtx = wrapperCanvas.getContext('2d');
+        wrapperCtx.drawImage(canvas, 0, 0);
+
+        wrapperCanvas.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          downloadIcon(canvas, size);
+        });
+
+        wrapperCanvas.addEventListener('click', () => {
+          downloadIcon(canvas, size);
+        });
+
+        container.appendChild(wrapper);
+      });
+    }
+
+    function drawIcon(ctx, size) {
+      // Chrome 标签页形状参数
+      const tabY = size * 0.35;
+      const tabHeight = size * 0.5;
+      const tabLeft = size * 0.1;
+      const tabRight = size * 0.9;
+      const tabBottom = tabY + tabHeight;
+      const tabCorner = size * 0.15;
+      
+      // 绘制标签页
+      ctx.fillStyle = '#5f6368';
+      ctx.strokeStyle = '#5f6368';
+      ctx.lineWidth = size / 40;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      
+      ctx.beginPath();
+      ctx.moveTo(tabLeft, tabBottom);
+      ctx.lineTo(tabLeft, tabY + tabCorner);
+      ctx.quadraticCurveTo(tabLeft, tabY, tabLeft + tabCorner, tabY);
+      ctx.lineTo(tabRight, tabY);
+      ctx.lineTo(tabRight, tabBottom);
+      ctx.closePath();
+      ctx.fill();
+      
+      // 绘制输入框
+      const inputX = size * 0.2;
+      const inputY = size * 0.52;
+      const inputWidth = size * 0.6;
+      const inputHeight = size * 0.2;
+      const inputRadius = size / 30;
+      
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#5f6368';
+      ctx.lineWidth = size / 40;
+      
+      ctx.beginPath();
+      ctx.roundRect(inputX, inputY, inputWidth, inputHeight, inputRadius);
+      ctx.fill();
+      ctx.stroke();
+      
+      // 绘制I形光标
+      const cursorX = inputX + inputWidth * 0.1;
+      const cursorTop = inputY + inputHeight * 0.2;
+      const cursorBottom = inputY + inputHeight * 0.8;
+      const cursorWidth = inputWidth * 0.1;
+      
+      ctx.strokeStyle = '#1a73e8';
+      ctx.lineWidth = size / 40;
+      ctx.lineCap = 'round';
+      
+      // 顶部横线
+      ctx.beginPath();
+      ctx.moveTo(cursorX, cursorTop);
+      ctx.lineTo(cursorX + cursorWidth, cursorTop);
+      ctx.stroke();
+      
+      // 中间竖线
+      ctx.beginPath();
+      ctx.moveTo(cursorX + cursorWidth / 2, cursorTop);
+      ctx.lineTo(cursorX + cursorWidth / 2, cursorBottom);
+      ctx.stroke();
+      
+      // 底部横线
+      ctx.beginPath();
+      ctx.moveTo(cursorX, cursorBottom);
+      ctx.lineTo(cursorX + cursorWidth, cursorBottom);
+      ctx.stroke();
+    }
+
+    function downloadIcon(canvas, size) {
+      const link = document.createElement('a');
+      link.download = `icon${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAllIcons() {
+      const sizes = [16, 32, 48, 128];
+      const downloadInfo = document.getElementById('downloadInfo');
+      const downloadList = document.getElementById('downloadList');
+      
+      downloadInfo.classList.add('show');
+      downloadList.innerHTML = '';
+      
+      sizes.forEach((size, index) => {
+        setTimeout(() => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          drawIcon(ctx, size);
+          
+          downloadIcon(canvas, size);
+          
+          const li = document.createElement('li');
+          li.textContent = `✓ icon${size}.png 已下载`;
+          downloadList.appendChild(li);
+        }, index * 500);
+      });
+    }
+  </script>
+</body>
+</html>
